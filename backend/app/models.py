@@ -1,7 +1,7 @@
 from enum import Enum
 from typing import Optional
 
-from pydantic import BaseModel, Field, field_validator
+from pydantic import BaseModel, EmailStr, Field, field_validator
 
 
 class DietType(str, Enum):
@@ -27,6 +27,11 @@ class Goal(str, Enum):
     GAIN = "gain"
 
 
+class AuthCredentials(BaseModel):
+    email: EmailStr
+    password: str = Field(min_length=12, max_length=128)
+
+
 class Profile(BaseModel):
     age: int = Field(25, ge=13, le=100)
     sex: str = "other"
@@ -40,7 +45,9 @@ class Profile(BaseModel):
     dislikes: list[str] = Field(default_factory=list)
     cuisines: list[str] = Field(default_factory=list)
     taste_preferences: list[str] = Field(default_factory=list)
-    budget_per_meal: Optional[float] = Field(None, ge=0)
+    budget_per_meal_inr: Optional[float] = Field(
+        None, ge=0, description="Maximum budget per meal in Indian rupees"
+    )
     max_cooking_minutes: Optional[int] = Field(None, ge=5, le=360)
 
     @field_validator("sex")
@@ -54,7 +61,7 @@ class Profile(BaseModel):
 
 class GenerateRequest(BaseModel):
     profile: Profile
-    days: int = Field(1, ge=1, le=7)
+    days: int = Field(1, ge=1, le=30)
     meal_slots: list[str] = Field(
         default_factory=lambda: [
             "breakfast",

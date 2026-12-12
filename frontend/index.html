@@ -4,96 +4,241 @@
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>MealRec | Personalized Healthy Meals</title>
-    <link rel="stylesheet" href="/static/styles.css" />
+    <link rel="stylesheet" href="/static/styles.css?v=16" />
   </head>
   <body>
     <header class="topbar">
-      <a class="brand" href="/">Meal<span>Rec</span></a>
-      <div class="status"><span></span> Recommendation engine ready</div>
+      <a class="brand" href="/" aria-label="MealRec home">
+        <span class="brand-mark" aria-hidden="true">
+          <img src="/static/logo.jpg" alt="" />
+        </span>
+        <span class="brand-name">MealRec</span>
+      </a>
+      <div
+        id="health-warning"
+        class="health-warning"
+        role="note"
+        aria-label="Smoking and Drinking Alcohol is injurious to health"
+      >
+        <marquee behavior="scroll" direction="left" scrollamount="4" scrolldelay="50" truespeed aria-hidden="true">
+          <span class="health-warning-content">
+            <span>Smoking</span>
+            <img src="/static/cigarette-warning.svg" alt="" />
+            <span>and Drinking Alcohol</span>
+            <img src="/static/whiskey-bottle-warning.svg" alt="" />
+            <span>is injurious to health</span>
+          </span>
+        </marquee>
+      </div>
+      <div class="status"><span></span> Application Owner: Hari Kishan Tiwari</div>
     </header>
 
     <main>
-      <section class="hero">
-        <p class="eyebrow">PERSONALIZED MEAL PLANNER</p>
-        <h1>Eat according to<br /><em>your goals.</em></h1>
-        <p class="intro">Build a safe, varied meal plan around your diet, allergies, preferences, and daily nutrition targets.</p>
+      <section id="login-screen" class="login-screen">
+        <div class="login-layout">
+          <section class="auth-panel" aria-labelledby="auth-title">
+            <p class="eyebrow">PERSONALIZED MEAL PLANNER</p>
+            <h1 id="auth-title">Welcome to <em>MealRec</em></h1>
+            <p id="auth-description">Log in to continue to your saved profile, or use MealRec as a guest.</p>
+
+            <form id="auth-form">
+              <label>Email
+                <input id="auth-email" type="email" autocomplete="username" required />
+              </label>
+              <label>Password
+                <input id="auth-password" type="password" minlength="12" maxlength="128" autocomplete="current-password" required />
+              </label>
+              <div id="auth-error" class="form-error" role="alert" hidden></div>
+              <button id="auth-submit" class="primary-button" type="submit">Log in</button>
+            </form>
+
+            <button id="auth-toggle" class="text-button" type="button">Create an account</button>
+            <div class="auth-divider"><span>or</span></div>
+            <button id="guest-button" class="guest-button" type="button">Continue as guest</button>
+            <section class="owner-contact" aria-labelledby="owner-contact-title">
+              <h2 id="owner-contact-title">Contact application owner</h2>
+              <div class="owner-contact-links">
+                <a href="https://in.linkedin.com/in/hari-kishan-tiwari-7587301a1" target="_blank" rel="noopener noreferrer">
+                  <span>LinkedIn</span><strong>View profile ↗</strong>
+                </a>
+                <a href="tel:+919353397822">
+                  <span>Phone</span><strong>+91 93533 97822</strong>
+                </a>
+                <a href="mailto:Kishanhari574@gmail.com">
+                  <span>Email</span><strong>Kishanhari574@gmail.com</strong>
+                </a>
+              </div>
+            </section>
+          </section>
+          <aside class="store-download" aria-label="App store download links">
+            <div class="store-badges">
+              <a class="store-badge-link app-store-link" href="https://apps.apple.com/in/iphone/apps">
+                <img src="/static/apple-store-badge.svg" alt="Download on the App Store" />
+              </a>
+              <a class="store-badge-link google-play-link" href="https://play.google.com/store/apps">
+                <img src="/static/google-play-badge.png" alt="Get it on Google Play" />
+              </a>
+            </div>
+          </aside>
+        </div>
       </section>
 
-      <section class="workspace">
-        <aside class="profile-panel">
-          <h2>Your profile</h2>
+      <section id="profile-screen" hidden>
+        <section class="hero">
+          <p class="eyebrow">PERSONALIZED MEAL PLANNER</p>
+          <h1>Eat according to <em>your goals.</em></h1>
+          <p class="intro">Build a safe, varied meal plan around your diet, allergies, preferences, and daily nutrition targets.</p>
+        </section>
 
-          <div class="field-grid">
-            <label>Age <input id="age" type="number" value="25" min="13" max="100" /></label>
-            <label>Sex
-              <select id="sex"><option value="other">Other</option><option value="female">Female</option><option value="male">Male</option></select>
-            </label>
-            <label>Height <span>(cm)</span><input id="height" type="number" value="170" /></label>
-            <label>Weight <span>(kg)</span><input id="weight" type="number" value="70" /></label>
-            <label>Activity
-              <select id="activity">
-                <option value="sedentary">Sedentary</option>
-                <option value="light">Light</option>
-                <option value="moderate" selected>Moderate</option>
-                <option value="active">Active</option>
-                <option value="very-active">Very active</option>
+        <section class="profile-workspace">
+          <h2 class="profile-title">Your Profile</h2>
+          <form id="profile-form" class="profile-panel">
+            <div id="account-bar" class="account-bar">
+              <span id="account-identity" hidden>Signed in as <strong id="account-email"></strong></span>
+              <button id="logout-button" class="text-button" type="button" aria-label="Log out and return to login">← Back to login</button>
+            </div>
+            <p id="guest-note" class="guest-note" hidden>Guest mode: your profile will not be saved.</p>
+            <div class="field-grid">
+              <label>Age <input id="age" type="number" value="25" min="13" max="100" /></label>
+              <label>Sex
+                <select id="sex"><option value="other">Other</option><option value="female">Female</option><option value="male">Male</option></select>
+              </label>
+              <label>Height <span>(cm)</span><input id="height" type="number" value="170" /></label>
+              <label>Weight <span>(kg)</span><input id="weight" type="number" value="70" /></label>
+              <label>Activity
+                <select id="activity">
+                  <option value="sedentary">Sedentary</option>
+                  <option value="light">Light</option>
+                  <option value="moderate" selected>Moderate</option>
+                  <option value="active">Active</option>
+                  <option value="very-active">Very active</option>
+                </select>
+              </label>
+              <label>Goal
+                <select id="goal"><option value="loss">Lose weight</option><option value="maintain" selected>Maintain</option><option value="gain">Gain weight</option></select>
+              </label>
+            </div>
+
+            <label>Diet
+              <select id="diet">
+                <option value="vegetarian">Vegetarian</option>
+                <option value="vegan" selected>Vegan</option>
+                <option value="eggetarian">Eggetarian</option>
+                <option value="high-protein">High-protein</option>
+                <option value="low-carb">Low-carb</option>
+                <option value="custom">Custom</option>
               </select>
             </label>
-            <label>Goal
-              <select id="goal"><option value="loss">Lose weight</option><option value="maintain" selected>Maintain</option><option value="gain">Gain weight</option></select>
-            </label>
-          </div>
 
-          <label>Diet
-            <select id="diet">
-              <option value="vegetarian">Vegetarian</option>
-              <option value="vegan" selected>Vegan</option>
-              <option value="eggetarian">Eggetarian</option>
-              <option value="high-protein">High-protein</option>
-              <option value="low-carb">Low-carb</option>
-              <option value="custom">Custom</option>
-            </select>
-          </label>
+            <fieldset>
+              <legend>Allergies</legend>
+              <div id="allergies" class="chips"></div>
+            </fieldset>
 
-          <fieldset>
-            <legend>Allergies</legend>
-            <div id="allergies" class="chips"></div>
-          </fieldset>
+            <label>Liked ingredients <input id="likes" value="lentil, spinach" /></label>
+            <label>Disliked ingredients <input id="dislikes" placeholder="e.g. mushroom" /></label>
+            <label>Cuisine <input id="cuisines" value="Indian" /></label>
+            <label>Tastes <input id="tastes" value="spiced, savory" /></label>
 
-          <label>Liked ingredients <input id="likes" value="lentil, spinach" /></label>
-          <label>Disliked ingredients <input id="dislikes" placeholder="e.g. mushroom" /></label>
-          <label>Cuisine <input id="cuisines" value="Indian" /></label>
-          <label>Tastes <input id="tastes" value="spiced, savory" /></label>
+            <div class="field-grid">
+              <label>Budget / meal (₹) <input id="budget" type="number" min="0" step="1" placeholder="No limit" /></label>
+              <label>Max minutes <input id="minutes" type="number" placeholder="Any" /></label>
+              <label>Plan length
+                <select id="days">
+                  <option value="1">1 day</option>
+                  <option value="7" selected>7 days</option>
+                  <option value="30">30 days</option>
+                </select>
+              </label>
+            </div>
 
-          <div class="field-grid">
-            <label>Budget / meal <input id="budget" type="number" step="0.5" placeholder="Any" /></label>
-            <label>Max minutes <input id="minutes" type="number" placeholder="Any" /></label>
-            <label>Plan length
-              <select id="days"><option value="1">1 day</option><option value="7" selected>7 days</option></select>
-            </label>
-          </div>
+            <div id="form-error" class="form-error" role="alert" hidden></div>
+            <button id="generate" type="submit">Generate meal plan <span>→</span></button>
+          </form>
+        </section>
+      </section>
 
-          <button id="generate" type="button">Generate meal plan <span>→</span></button>
-        </aside>
+      <section id="plan-screen" hidden>
+        <section class="plan-hero">
+          <button id="back-to-profile" class="back-button" type="button">← Edit profile</button>
+          <p class="eyebrow">PERSONALIZED MEAL PLAN</p>
+          <h1>Your Plan</h1>
+        </section>
 
         <section class="results-panel">
           <div class="results-header">
-            <div><p class="eyebrow">YOUR PLAN</p><h2 id="plan-title">One-day preview</h2></div>
+            <div><p class="eyebrow">GENERATED MEAL PLAN</p><h2 id="plan-title">One-day plan</h2></div>
             <div id="coverage" class="coverage">—</div>
           </div>
           <div id="targets" class="targets"></div>
+          <p id="pricing-note" class="pricing-note"></p>
           <div id="warnings" class="warnings" hidden></div>
-          <div id="plan" class="plan">
-            <div class="empty">
-              <div class="leaf">✦</div>
-              <h3>Your meal plan will appear here</h3>
-              <p>Complete your profile and generate a safe, personalized plan.</p>
-            </div>
-          </div>
+          <p class="photo-notice">Photos are illustrative. Check meal details and allergy warnings for ingredients.</p>
+          <div id="day-tabs" class="day-tabs" role="tablist" aria-label="Meal plan days"></div>
+          <div id="plan" class="plan"></div>
         </section>
+      </section>
+
+      <section id="meal-detail-screen" hidden>
+        <section class="plan-hero meal-detail-hero">
+          <button id="back-to-plan" class="back-button" type="button">← Back to meal plan</button>
+          <p class="eyebrow">MEAL DETAILS</p>
+          <h1 id="meal-detail-title">Meal details</h1>
+          <p id="meal-detail-context" class="meal-detail-context"></p>
+        </section>
+
+        <div class="meal-detail-layout">
+          <article class="recipe-panel" aria-labelledby="meal-detail-title">
+            <figure class="recipe-photo">
+              <img id="meal-detail-image" alt="" />
+              <figcaption>
+                <a id="meal-photo-credit" target="_blank" rel="noopener noreferrer"></a>
+                <a id="meal-photo-license" target="_blank" rel="noopener noreferrer"></a>
+              </figcaption>
+            </figure>
+
+            <div id="meal-detail-meta" class="meal-detail-meta"></div>
+
+            <section class="recipe-section" aria-labelledby="ingredients-title">
+              <div>
+                <p class="eyebrow">WHAT YOU NEED</p>
+                <h2 id="ingredients-title">Ingredients</h2>
+              </div>
+              <ul id="meal-ingredients" class="recipe-ingredients"></ul>
+              <p id="meal-allergen-note" class="recipe-allergen-note"></p>
+              <p class="recipe-note">Ingredient quantities are not included in this prototype; adjust them to your serving size.</p>
+            </section>
+
+            <section class="recipe-section" aria-labelledby="instructions-title">
+              <p class="eyebrow">COOKING GUIDE</p>
+              <h2 id="instructions-title">Make it yourself</h2>
+              <ol id="meal-instructions" class="recipe-instructions"></ol>
+            </section>
+          </article>
+
+          <aside class="meal-options" aria-label="Ordering and video options">
+            <section class="order-panel">
+              <p class="eyebrow">ONLINE ORDER</p>
+              <h2>Find it or order ingredients</h2>
+              <p>Choose a service to browse. Availability and listings depend on your location.</p>
+              <div id="online-store-links" class="online-store-links"></div>
+            </section>
+
+            <section class="video-panel">
+              <p class="eyebrow">VIDEO RECIPE</p>
+              <h2>Prefer to watch?</h2>
+              <p>Search YouTube for videos showing how to make this meal.</p>
+              <a id="meal-video-link" class="youtube-link" href="https://www.youtube.com/" target="_blank" rel="noopener noreferrer">
+                <span class="youtube-play" aria-hidden="true"></span>
+                <span class="youtube-copy"><strong>YouTube</strong><small>Find a recipe video</small></span>
+                <span class="youtube-arrow" aria-hidden="true">↗</span>
+              </a>
+            </section>
+          </aside>
+        </div>
       </section>
     </main>
 
-    <script src="/static/app.js"></script>
+    <script src="/static/app.js?v=4"></script>
   </body>
 </html>

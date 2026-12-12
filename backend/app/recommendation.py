@@ -1,5 +1,6 @@
 from typing import Iterable
 
+from .data import PRICING_INFO
 from .models import Profile
 
 
@@ -145,8 +146,12 @@ def generate_plan(
                 preference = _preference_score(meal, profile)
                 slot_fit = 1.0
                 cost_fit = 1.0
-                if profile.budget_per_meal is not None:
-                    cost_fit = 1.0 if meal["budget"] <= profile.budget_per_meal else 0.25
+                if profile.budget_per_meal_inr is not None:
+                    cost_fit = (
+                        1.0
+                        if meal["budget_inr"] <= profile.budget_per_meal_inr
+                        else 0.25
+                    )
                 time_fit = 1.0
                 if profile.max_cooking_minutes is not None:
                     time_fit = (
@@ -175,8 +180,16 @@ def generate_plan(
                     "carbs": selected["carbs"],
                     "fat": selected["fat"],
                     "minutes": selected["minutes"],
-                    "budget": selected["budget"],
+                    "budget_inr": selected["budget_inr"],
                     "score": round(score, 3),
+                    "ingredients": selected["ingredients"],
+                    "allergens": selected["allergens"],
+                    "instructions": selected["instructions"],
+                    "image": selected["image"],
+                    "image_credit": selected["image_credit"],
+                    "image_source": selected["image_source"],
+                    "image_license": selected["image_license"],
+                    "image_license_url": selected["image_license_url"],
                 }
             )
         plan.append(day)
@@ -185,6 +198,7 @@ def generate_plan(
     covered_slots = sum(len(day["meals"]) for day in plan)
     return {
         "targets": targets,
+        "pricing": PRICING_INFO,
         "plan": plan,
         "coverage": round(covered_slots / requested_slots, 3),
         "warnings": sorted(set(warnings)),
