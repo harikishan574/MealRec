@@ -1,6 +1,6 @@
 # MealRec
 
-MealRec is an M.Tech dissertation prototype for a constraint-aware personalized healthy meal recommendation system.
+MealRec is an M.Tech(BITS-Pilani WILP) dissertation prototype for a constraint-aware personalized healthy meal recommendation system.
 
 ## Features
 
