@@ -1,6 +1,6 @@
 # MealRec
 
-MealRec is an M.Tech(BITS-Pilani WILP) dissertation prototype for a constraint-aware personalized healthy meal recommendation system.
+MealRec is an simple app that helps you choose meals that are right for you, ( This App is by Hari Kishan Tiwari, M.Tech BITS Pilani WILP Student)
 
 ## Features
 
