@@ -1,6 +1,6 @@
 # MealRec
 
-MealRec is an simple app that helps you choose meals that are right for you, ( This App is by Hari Kishan Tiwari, Student of M.Tech at BITS Pilani WILP )
+MealRec is a simple app that helps you choose meals that are right for you. This app is by Hari Kishan Tiwari, an M.Tech student at BITS Pilani WILP.
 
 ## Features
 
